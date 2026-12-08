@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.Tooltip?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.deardaughtercafe.controller.InventoryReportController"
+      spacing="16" styleClass="content-pane">
+    <HBox alignment="CENTER_LEFT">
+        <VBox spacing="4">
+            <Label text="Inventory &amp; Stock Reports" styleClass="page-title"/>
+            <Label text="Audit movements, reorder alerts, and supplier deliveries." styleClass="page-subtitle"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Refresh Report" styleClass="secondary-button" onAction="#handleRefresh"/>
+    </HBox>
+
+    <!-- KPI Metric Cards -->
+    <HBox spacing="14">
+        <VBox styleClass="stat-card" spacing="4">
+            <Label text="Total Catalog Items" styleClass="stat-label"/>
+            <Label fx:id="totalProductsLabel" text="0" styleClass="stat-value"/>
+        </VBox>
+        <VBox styleClass="stat-card" spacing="4">
+            <Label text="Low Stock Alerts" styleClass="stat-label"/>
+            <Label fx:id="lowStockLabel" text="0" styleClass="stat-value" style="-fx-text-fill: #C48A2C;"/>
+        </VBox>
+        <VBox styleClass="stat-card" spacing="4">
+            <Label text="Out of Stock Alerts" styleClass="stat-label"/>
+            <Label fx:id="outStockLabel" text="0" styleClass="stat-value" style="-fx-text-fill: #C45C5C;"/>
+        </VBox>
+        <VBox styleClass="stat-card" spacing="4">
+            <Label text="Total Stock On-Hand" styleClass="stat-label"/>
+            <Label fx:id="totalUnitsLabel" text="0" styleClass="stat-value"/>
+        </VBox>
+    </HBox>
+
+    <!-- Tabbed Logs & Alerts -->
+    <TabPane tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS" styleClass="card">
+        <Tab text="Low &amp; Out of Stock Reorder Alerts">
+            <VBox spacing="10">
+                <padding>
+                    <Insets top="12" right="8" bottom="8" left="8"/>
+                </padding>
+                <Label text="The following products are at or below minimum threshold:" styleClass="muted"/>
+                <TableView fx:id="alertTable" prefHeight="400" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="alertProductCol" text="Product Name" prefWidth="220"/>
+                        <TableColumn fx:id="alertCategoryCol" text="Category" prefWidth="160"/>
+                        <TableColumn fx:id="alertCurrentCol" text="Current Units" prefWidth="120"/>
+                        <TableColumn fx:id="alertMinCol" text="Minimum Required" prefWidth="140"/>
+                        <TableColumn fx:id="alertStatusCol" text="Health Status" prefWidth="150"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </Tab>
+
+        <Tab text="Stock Movements Audit Log">
+            <VBox spacing="10">
+                <padding>
+                    <Insets top="12" right="8" bottom="8" left="8"/>
+                </padding>
+                <Label text="Chronological ledger of inventory updates (Sales, Restocks, Adjustments):" styleClass="muted"/>
+                <TableView fx:id="movementTable" prefHeight="400" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="moveDateCol" text="Timestamp" prefWidth="145"/>
+                        <TableColumn fx:id="moveProductCol" text="Product" prefWidth="180"/>
+                        <TableColumn fx:id="moveTypeCol" text="Action" prefWidth="95"/>
+                        <TableColumn fx:id="moveQtyCol" text="Qty" prefWidth="70"/>
+                        <TableColumn fx:id="movePrevCol" text="Prev Stock" prefWidth="95"/>
+                        <TableColumn fx:id="moveNewCol" text="New Stock" prefWidth="95"/>
+                        <TableColumn fx:id="moveUserCol" text="Logged By" prefWidth="110"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </Tab>
+
+        <Tab text="Recent Supplier Restocks">
+            <VBox spacing="10">
+                <padding>
+                    <Insets top="12" right="8" bottom="8" left="8"/>
+                </padding>
+                <Label text="History of stock replenishment from vendors and suppliers:" styleClass="muted"/>
+                <TableView fx:id="restockTable" prefHeight="400" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="restockDateCol" text="Delivery Date" prefWidth="140"/>
+                        <TableColumn fx:id="restockProductCol" text="Product" prefWidth="180"/>
+                        <TableColumn fx:id="restockQtyCol" text="Quantity" prefWidth="85"/>
+                        <TableColumn fx:id="restockSupplierCol" text="Supplier" prefWidth="150"/>
+                        <TableColumn fx:id="restockCostCol" text="Cost" prefWidth="95"/>
+                        <TableColumn fx:id="restockUserCol" text="Staff" prefWidth="110"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </Tab>
+    </TabPane>
+</VBox>

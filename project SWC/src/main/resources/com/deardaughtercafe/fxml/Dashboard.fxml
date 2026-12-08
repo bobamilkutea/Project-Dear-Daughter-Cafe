@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.ScrollPane?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.deardaughtercafe.controller.DashboardController"
+            fitToWidth="true" styleClass="content-pane">
+    <VBox spacing="16">
+        <VBox spacing="4">
+            <Label text="Dashboard" styleClass="page-title"/>
+            <Label text="A calm overview of today’s café activity." styleClass="page-subtitle"/>
+        </VBox>
+        <HBox spacing="12">
+            <VBox styleClass="stat-card" spacing="6">
+                <Label text="Today's Sales" styleClass="stat-label"/>
+                <Label fx:id="todaySalesLabel" text="RM 0.00" styleClass="stat-value"/>
+            </VBox>
+            <VBox styleClass="stat-card" spacing="6">
+                <Label text="Today's Transactions" styleClass="stat-label"/>
+                <Label fx:id="todayTxnLabel" text="0" styleClass="stat-value"/>
+            </VBox>
+            <VBox styleClass="stat-card" spacing="6">
+                <Label text="Products" styleClass="stat-label"/>
+                <Label fx:id="productCountLabel" text="0" styleClass="stat-value"/>
+            </VBox>
+            <VBox styleClass="stat-card" spacing="6">
+                <Label text="Low Stock" styleClass="stat-label"/>
+                <Label fx:id="lowStockLabel" text="0" styleClass="stat-value"/>
+            </VBox>
+            <VBox styleClass="stat-card" spacing="6">
+                <Label text="Out of Stock" styleClass="stat-label"/>
+                <Label fx:id="outStockLabel" text="0" styleClass="stat-value"/>
+            </VBox>
+        </HBox>
+        <GridPane hgap="16" vgap="16">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="55"/>
+                <ColumnConstraints percentWidth="45"/>
+            </columnConstraints>
+            <VBox styleClass="card" spacing="8" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                <Label text="Sales summary" styleClass="accent-text"/>
+                <BarChart fx:id="salesChart" prefHeight="240" legendVisible="false">
+                    <xAxis>
+                        <CategoryAxis label="Day"/>
+                    </xAxis>
+                    <yAxis>
+                        <NumberAxis label="RM"/>
+                    </yAxis>
+                </BarChart>
+            </VBox>
+            <VBox styleClass="card" spacing="8" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                <Label text="Category sales" styleClass="accent-text"/>
+                <PieChart fx:id="categoryChart" prefHeight="240"/>
+            </VBox>
+            <VBox styleClass="card" spacing="8" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                <Label text="Recent transactions" styleClass="accent-text"/>
+                <TableView fx:id="recentTable" prefHeight="220">
+                    <columns>
+                        <TableColumn fx:id="recentNumberCol" text="Transaction" prefWidth="120"/>
+                        <TableColumn fx:id="recentCashierCol" text="Cashier" prefWidth="110"/>
+                        <TableColumn fx:id="recentTotalCol" text="Total" prefWidth="90"/>
+                        <TableColumn fx:id="recentPayCol" text="Payment" prefWidth="90"/>
+                    </columns>
+                </TableView>
+            </VBox>
+            <VBox spacing="16" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                <VBox styleClass="card" spacing="8">
+                    <Label text="Best-selling products" styleClass="accent-text"/>
+                    <TableView fx:id="bestSellerTable" prefHeight="110">
+                        <columns>
+                            <TableColumn fx:id="bestNameCol" text="Product" prefWidth="140"/>
+                            <TableColumn fx:id="bestQtyCol" text="Sold" prefWidth="70"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+                <VBox styleClass="card" spacing="8">
+                    <Label text="Low-stock products" styleClass="accent-text"/>
+                    <TableView fx:id="lowStockTable" prefHeight="110">
+                        <columns>
+                            <TableColumn fx:id="lowNameCol" text="Product" prefWidth="140"/>
+                            <TableColumn fx:id="lowQtyCol" text="Stock" prefWidth="70"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </VBox>
+        </GridPane>
+        <padding>
+            <Insets bottom="12"/>
+        </padding>
+    </VBox>
+</ScrollPane>

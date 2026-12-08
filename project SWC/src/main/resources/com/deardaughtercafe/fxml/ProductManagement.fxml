@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.Tooltip?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.deardaughtercafe.controller.ProductController"
+      spacing="14" styleClass="content-pane">
+    <Label text="Product Management" styleClass="page-title"/>
+    <Label text="Maintain sellable café products and prices." styleClass="page-subtitle"/>
+    <HBox spacing="10">
+        <TextField fx:id="searchField" promptText="Search products" prefWidth="280">
+            <tooltip>
+                <Tooltip text="Search by product or category name."/>
+            </tooltip>
+        </TextField>
+        <Button text="Search" styleClass="secondary-button" onAction="#handleSearch"/>
+    </HBox>
+    <TableView fx:id="productTable" prefHeight="280">
+        <columns>
+            <TableColumn fx:id="idCol" text="ID" prefWidth="50"/>
+            <TableColumn fx:id="nameCol" text="Product Name" prefWidth="160"/>
+            <TableColumn fx:id="categoryCol" text="Category" prefWidth="110"/>
+            <TableColumn fx:id="priceCol" text="Price" prefWidth="80"/>
+            <TableColumn fx:id="stockCol" text="Stock" prefWidth="70"/>
+            <TableColumn fx:id="minCol" text="Min Stock" prefWidth="80"/>
+            <TableColumn fx:id="statusCol" text="Status" prefWidth="90"/>
+        </columns>
+    </TableView>
+    <GridPane hgap="12" vgap="10" styleClass="card">
+        <Label text="Product ID" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <TextField fx:id="idField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+        <Label text="Product Name" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+        <TextField fx:id="nameField" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+        <Label text="Category" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <ComboBox fx:id="categoryCombo" prefWidth="180" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+        <Label text="Price (RM)" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+        <TextField fx:id="priceField" GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+        <Label text="Stock Quantity" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <TextField fx:id="stockField" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+        <Label text="Minimum Stock" GridPane.columnIndex="2" GridPane.rowIndex="2"/>
+        <TextField fx:id="minStockField" GridPane.columnIndex="3" GridPane.rowIndex="2"/>
+        <CheckBox fx:id="activeCheck" text="Active / Available" selected="true" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+    </GridPane>
+    <HBox spacing="10">
+        <Button text="Add Product" styleClass="primary-button" onAction="#handleAdd">
+            <tooltip>
+                <Tooltip text="Insert a new product into the menu."/>
+            </tooltip>
+        </Button>
+        <Button text="Save Changes" styleClass="secondary-button" onAction="#handleUpdate">
+            <tooltip>
+                <Tooltip text="Update the selected product."/>
+            </tooltip>
+        </Button>
+        <Button text="Activate / Deactivate" styleClass="ghost-button" onAction="#handleToggleStatus"/>
+        <Button text="Clear Form" styleClass="ghost-button" onAction="#handleClear"/>
+    </HBox>
+</VBox>

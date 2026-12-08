@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.control.Tooltip?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.deardaughtercafe.controller.POSController"
+            styleClass="content-pane">
+    <fx:define>
+        <ToggleGroup fx:id="paymentGroup"/>
+    </fx:define>
+    <left>
+        <VBox spacing="12" prefWidth="720">
+            <Label text="Point of Sale" styleClass="page-title"/>
+            <Label text="Select products, then complete payment on the right." styleClass="page-subtitle"/>
+            <TextField fx:id="searchField" promptText="Search menu items">
+                <tooltip>
+                    <Tooltip text="Filter the café menu by product name."/>
+                </tooltip>
+            </TextField>
+            <HBox fx:id="categoryBox" spacing="8"/>
+            <ScrollPane fitToWidth="true" prefHeight="560">
+                <FlowPane fx:id="productFlow" hgap="12" vgap="12" prefWrapLength="680">
+                    <padding>
+                        <Insets top="4" right="4" bottom="4" left="4"/>
+                    </padding>
+                </FlowPane>
+            </ScrollPane>
+        </VBox>
+    </left>
+    <right>
+        <VBox spacing="10" prefWidth="360" styleClass="cart-panel">
+            <Label fx:id="orderNumberLabel" text="Order #00001" styleClass="page-title"/>
+            <TableView fx:id="cartTable" prefHeight="260">
+                <columns>
+                    <TableColumn fx:id="cartNameCol" text="Item" prefWidth="140"/>
+                    <TableColumn fx:id="cartQtyCol" text="Qty" prefWidth="50"/>
+                    <TableColumn fx:id="cartTotalCol" text="Amount" prefWidth="90"/>
+                </columns>
+            </TableView>
+            <HBox spacing="8">
+                <Button fx:id="removeButton" text="Remove Item" styleClass="secondary-button" onAction="#handleRemove">
+                    <tooltip>
+                        <Tooltip text="Remove the selected item from the cart."/>
+                    </tooltip>
+                </Button>
+                <Button fx:id="clearButton" text="Clear Cart" styleClass="ghost-button" onAction="#handleClear">
+                    <tooltip>
+                        <Tooltip text="Remove every item from the current order."/>
+                    </tooltip>
+                </Button>
+            </HBox>
+            <HBox spacing="8">
+                <Label text="Subtotal"/>
+                <Label fx:id="subtotalLabel" text="RM 0.00" styleClass="accent-text"/>
+            </HBox>
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Label text="Discount (RM)"/>
+                <TextField fx:id="discountField" text="0.00" prefWidth="90"/>
+            </HBox>
+            <HBox spacing="8">
+                <Label text="Total"/>
+                <Label fx:id="totalLabel" text="RM 0.00" styleClass="stat-value"/>
+            </HBox>
+            <Label text="Payment Method"/>
+            <HBox spacing="12">
+                <RadioButton fx:id="cashRadio" text="Cash" toggleGroup="$paymentGroup" selected="true"/>
+                <RadioButton fx:id="cardRadio" text="Card" toggleGroup="$paymentGroup"/>
+                <RadioButton fx:id="ewalletRadio" text="E-Wallet" toggleGroup="$paymentGroup"/>
+            </HBox>
+            <Button fx:id="checkoutButton" text="Checkout" styleClass="primary-button" onAction="#handleCheckout">
+                <tooltip>
+                    <Tooltip text="Complete customer payment and update inventory."/>
+                </tooltip>
+            </Button>
+        </VBox>
+    </right>
+</BorderPane>

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.SeparatorMenuItem?>
+<?import javafx.scene.control.Tooltip?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Text?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.deardaughtercafe.controller.MainController"
+            styleClass="root">
+    <top>
+        <VBox>
+            <MenuBar fx:id="menuBar">
+                <Menu text="File">
+                    <MenuItem text="Logout" onAction="#handleLogout"/>
+                    <SeparatorMenuItem/>
+                    <MenuItem text="Exit" onAction="#handleExit"/>
+                </Menu>
+                <Menu text="View">
+                    <MenuItem text="Dashboard" onAction="#showDashboard"/>
+                    <MenuItem text="POS" onAction="#showPOS"/>
+                    <MenuItem text="Inventory" onAction="#showInventory"/>
+                </Menu>
+                <Menu fx:id="reportsMenu" text="Reports">
+                    <MenuItem text="Sales Report" onAction="#showSalesReport"/>
+                    <MenuItem text="Inventory Report" onAction="#showInventoryReport"/>
+                </Menu>
+                <Menu text="Help">
+                    <MenuItem text="About" onAction="#handleAbout"/>
+                </Menu>
+            </MenuBar>
+            <HBox styleClass="top-bar" alignment="CENTER_LEFT" spacing="12">
+                <Label text="Café operations" styleClass="muted"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="userNameLabel" styleClass="accent-text"/>
+                <Label fx:id="roleLabel" styleClass="muted"/>
+            </HBox>
+        </VBox>
+    </top>
+    <left>
+        <VBox styleClass="sidebar" spacing="8">
+            <VBox spacing="4">
+                <Text text="Dear Daughter Café" styleClass="sidebar-title"/>
+                <Label text="POS &amp; Inventory" styleClass="sidebar-caption"/>
+            </VBox>
+            <Button fx:id="navDashboard" text="Dashboard" styleClass="nav-button" onAction="#showDashboard">
+                <tooltip><Tooltip text="View café overview and statistics."/></tooltip>
+            </Button>
+            <Button fx:id="navPOS" text="POS" styleClass="nav-button" onAction="#showPOS">
+                <tooltip><Tooltip text="Open the point-of-sale screen."/></tooltip>
+            </Button>
+            <Button fx:id="navProducts" text="Products" styleClass="nav-button" onAction="#showProducts">
+                <tooltip><Tooltip text="Add, edit, or deactivate café products."/></tooltip>
+            </Button>
+            <Button fx:id="navInventory" text="Inventory" styleClass="nav-button" onAction="#showInventory">
+                <tooltip><Tooltip text="View current product stock."/></tooltip>
+            </Button>
+            <Button fx:id="navStockIn" text="Stock In" styleClass="nav-button" onAction="#showStockIn">
+                <tooltip><Tooltip text="Add new stock to inventory."/></tooltip>
+            </Button>
+            <Button fx:id="navTransactions" text="Transactions" styleClass="nav-button" onAction="#showTransactions">
+                <tooltip><Tooltip text="Review completed sales transactions."/></tooltip>
+            </Button>
+            <Button fx:id="navSalesReport" text="Sales Reports" styleClass="nav-button" onAction="#showSalesReport">
+                <tooltip><Tooltip text="View sales performance reports."/></tooltip>
+            </Button>
+            <Button fx:id="navInventoryReport" text="Inventory Reports" styleClass="nav-button" onAction="#showInventoryReport">
+                <tooltip><Tooltip text="View stock levels and movements."/></tooltip>
+            </Button>
+            <Button fx:id="navUsers" text="Users" styleClass="nav-button" onAction="#showUsers">
+                <tooltip><Tooltip text="Manage staff accounts and roles."/></tooltip>
+            </Button>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Button fx:id="navLogout" text="Logout" styleClass="logout-button" onAction="#handleLogout">
+                <tooltip><Tooltip text="Log out of the current account."/></tooltip>
+            </Button>
+            <padding>
+                <Insets/>
+            </padding>
+        </VBox>
+    </left>
+    <center>
+        <StackPane fx:id="contentArea" styleClass="content-pane"/>
+    </center>
+</BorderPane>

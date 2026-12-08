@@ -1,0 +1,9 @@
+target/
+*.class
+*.log
+.idea/
+*.iml
+nbproject/private/
+.vscode/
+.DS_Store
+remember.properties

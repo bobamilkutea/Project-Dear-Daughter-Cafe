@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.Tooltip?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.deardaughtercafe.controller.TransactionController"
+      spacing="14" styleClass="content-pane">
+    <VBox spacing="4">
+        <Label text="Transaction History" styleClass="page-title"/>
+        <Label text="Audit customer orders, check payment methods, and reprint receipts." styleClass="page-subtitle"/>
+    </VBox>
+
+    <!-- Filters Bar -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <TextField fx:id="searchField" promptText="Search TXN # or Cashier" prefWidth="220">
+            <tooltip>
+                <Tooltip text="Search by transaction number or cashier name."/>
+            </tooltip>
+        </TextField>
+        <DatePicker fx:id="fromDatePicker" promptText="From Date" prefWidth="140"/>
+        <DatePicker fx:id="toDatePicker" promptText="To Date" prefWidth="140"/>
+        <ComboBox fx:id="paymentMethodCombo" prefWidth="130" promptText="Payment"/>
+        <Button text="Filter" styleClass="secondary-button" onAction="#handleFilter"/>
+        <Button text="Reset" styleClass="ghost-button" onAction="#handleReset"/>
+    </HBox>
+
+    <!-- Main Content Split -->
+    <GridPane hgap="16" vgap="16" VBox.vgrow="ALWAYS">
+        <columnConstraints>
+            <ColumnConstraints percentWidth="62"/>
+            <ColumnConstraints percentWidth="38"/>
+        </columnConstraints>
+
+        <!-- Left Table -->
+        <VBox styleClass="card" spacing="8" GridPane.columnIndex="0">
+            <Label text="Completed Transactions" styleClass="accent-text" style="-fx-font-size: 15px;"/>
+            <TableView fx:id="transactionTable" prefHeight="480" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="txnNumberCol" text="Transaction" prefWidth="105"/>
+                    <TableColumn fx:id="dateCol" text="Date" prefWidth="90"/>
+                    <TableColumn fx:id="timeCol" text="Time" prefWidth="80"/>
+                    <TableColumn fx:id="cashierCol" text="Cashier" prefWidth="95"/>
+                    <TableColumn fx:id="subtotalCol" text="Subtotal" prefWidth="80"/>
+                    <TableColumn fx:id="discountCol" text="Disc." prefWidth="65"/>
+                    <TableColumn fx:id="totalCol" text="Total" prefWidth="85"/>
+                    <TableColumn fx:id="paymentCol" text="Payment" prefWidth="85"/>
+                    <TableColumn fx:id="statusCol" text="Status" prefWidth="80"/>
+                </columns>
+            </TableView>
+        </VBox>
+
+        <!-- Right: Line Items & Receipt Preview -->
+        <VBox styleClass="card" spacing="10" GridPane.columnIndex="1">
+            <HBox alignment="CENTER_LEFT">
+                <Label text="Order Details" styleClass="accent-text" style="-fx-font-size: 15px;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="detailTxnLabel" text="-" styleClass="page-title" style="-fx-font-size: 16px;"/>
+            </HBox>
+            <Separator/>
+            <VBox spacing="3">
+                <Label fx:id="detailDateLabel" text="-" styleClass="muted"/>
+                <Label fx:id="detailCashierLabel" text="-" styleClass="muted"/>
+                <Label fx:id="detailPaymentLabel" text="-" styleClass="muted"/>
+            </VBox>
+
+            <Label text="Purchased Items:" styleClass="accent-text"/>
+            <TableView fx:id="itemsTable" prefHeight="230">
+                <columns>
+                    <TableColumn fx:id="itemCol" text="Item" prefWidth="170"/>
+                    <TableColumn fx:id="qtyCol" text="Qty" prefWidth="50"/>
+                    <TableColumn fx:id="priceCol" text="Price" prefWidth="65"/>
+                    <TableColumn fx:id="lineTotalCol" text="Total" prefWidth="75"/>
+                </columns>
+            </TableView>
+
+            <VBox spacing="4" alignment="CENTER_RIGHT">
+                <HBox spacing="10" alignment="CENTER_RIGHT">
+                    <Label text="Subtotal:"/>
+                    <Label fx:id="detailSubtotalLabel" text="RM 0.00"/>
+                </HBox>
+                <HBox spacing="10" alignment="CENTER_RIGHT">
+                    <Label text="Discount:"/>
+                    <Label fx:id="detailDiscountLabel" text="RM 0.00"/>
+                </HBox>
+                <HBox spacing="10" alignment="CENTER_RIGHT">
+                    <Label text="Grand Total:" styleClass="stat-value" style="-fx-font-size: 18px;"/>
+                    <Label fx:id="detailTotalLabel" text="RM 0.00" styleClass="stat-value" style="-fx-font-size: 18px;"/>
+                </HBox>
+            </VBox>
+
+            <Separator/>
+            <Button fx:id="viewReceiptButton" text="Reprint / View Receipt" styleClass="primary-button" maxWidth="Double.MAX_VALUE" onAction="#handleViewReceipt">
+                <tooltip>
+                    <Tooltip text="Open formatted customer receipt modal."/>
+                </tooltip>
+            </Button>
+        </VBox>
+    </GridPane>
+</VBox>

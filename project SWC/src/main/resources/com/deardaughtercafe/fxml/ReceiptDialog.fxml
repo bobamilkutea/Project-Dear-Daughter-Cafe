@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.deardaughtercafe.controller.ReceiptDialogController"
+      alignment="TOP_CENTER" spacing="12" styleClass="content-pane" prefWidth="420" prefHeight="620">
+    <VBox fx:id="receiptContainer" alignment="TOP_CENTER" spacing="8" styleClass="card">
+        <Label fx:id="cafeTitleLabel" text="DEAR DAUGHTER CAFÉ" styleClass="page-title"/>
+        <Label text="Point of Sale Receipt" styleClass="muted"/>
+        <Separator/>
+        <HBox spacing="10">
+            <Label text="Transaction:"/>
+            <Label fx:id="txnNumberLabel" text="TXN00000" styleClass="accent-text"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="dateLabel" text="23/09/2026" styleClass="muted"/>
+        </HBox>
+        <HBox>
+            <Label fx:id="cashierLabel" text="Cashier: Staff" styleClass="muted"/>
+        </HBox>
+        <TableView fx:id="itemsTable" prefHeight="200">
+            <columns>
+                <TableColumn fx:id="itemCol" text="Item" prefWidth="170"/>
+                <TableColumn fx:id="qtyCol" text="Qty" prefWidth="45"/>
+                <TableColumn fx:id="priceCol" text="Price" prefWidth="65"/>
+                <TableColumn fx:id="subtotalCol" text="Total" prefWidth="75"/>
+            </columns>
+        </TableView>
+        <VBox spacing="4" alignment="CENTER_RIGHT">
+            <HBox spacing="10" alignment="CENTER_RIGHT">
+                <Label text="Subtotal:"/>
+                <Label fx:id="subtotalLabel" text="RM 0.00"/>
+            </HBox>
+            <HBox spacing="10" alignment="CENTER_RIGHT">
+                <Label text="Discount:"/>
+                <Label fx:id="discountLabel" text="RM 0.00"/>
+            </HBox>
+            <Separator/>
+            <HBox spacing="10" alignment="CENTER_RIGHT">
+                <Label text="TOTAL:" styleClass="stat-value"/>
+                <Label fx:id="totalLabel" text="RM 0.00" styleClass="stat-value"/>
+            </HBox>
+            <HBox spacing="10" alignment="CENTER_RIGHT">
+                <Label fx:id="paymentMethodLabel" text="Paid via: Cash" styleClass="muted"/>
+            </HBox>
+        </VBox>
+        <Separator/>
+        <Label text="Thank you for visiting Dear Daughter Café!" styleClass="welcome-label"/>
+        <Label text="Please come again soon ~" styleClass="muted"/>
+    </VBox>
+    <HBox spacing="12" alignment="CENTER">
+        <Button fx:id="printButton" text="Print Receipt" styleClass="primary-button" onAction="#handlePrint"/>
+        <Button fx:id="closeButton" text="Close" styleClass="secondary-button" onAction="#handleClose"/>
+    </HBox>
+</VBox>

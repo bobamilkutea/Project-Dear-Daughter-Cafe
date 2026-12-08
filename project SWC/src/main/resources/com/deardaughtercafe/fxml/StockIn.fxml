@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.Tooltip?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.deardaughtercafe.controller.StockInController"
+      spacing="16" styleClass="content-pane">
+    <VBox spacing="4">
+        <Label text="Stock-In / Restock" styleClass="page-title"/>
+        <Label text="Replenish finished café products and log supplier deliveries." styleClass="page-subtitle"/>
+    </VBox>
+
+    <GridPane hgap="16" vgap="16">
+        <columnConstraints>
+            <ColumnConstraints percentWidth="38"/>
+            <ColumnConstraints percentWidth="62"/>
+        </columnConstraints>
+
+        <!-- Left: Stock-In Form -->
+        <VBox styleClass="card" spacing="12" GridPane.columnIndex="0">
+            <Label text="Add Product Stock" styleClass="accent-text" style="-fx-font-size: 16px;"/>
+
+            <VBox spacing="4">
+                <Label text="Select Product *"/>
+                <ComboBox fx:id="productCombo" promptText="Choose a product" prefWidth="380">
+                    <tooltip>
+                        <Tooltip text="Select the café product to restock."/>
+                    </tooltip>
+                </ComboBox>
+            </VBox>
+
+            <HBox spacing="16">
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="Current Stock"/>
+                    <Label fx:id="currentStockLabel" text="-" styleClass="stat-value" style="-fx-font-size: 18px;"/>
+                </VBox>
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="New Projected Stock"/>
+                    <Label fx:id="newStockLabel" text="-" styleClass="stat-value" style="-fx-text-fill: #4F8A5E; -fx-font-size: 18px;"/>
+                </VBox>
+            </HBox>
+
+            <VBox spacing="4">
+                <Label text="Quantity Added *"/>
+                <TextField fx:id="quantityField" promptText="e.g. 10">
+                    <tooltip>
+                        <Tooltip text="Enter the number of units received."/>
+                    </tooltip>
+                </TextField>
+            </VBox>
+
+            <VBox spacing="4">
+                <Label text="Supplier (Optional)"/>
+                <ComboBox fx:id="supplierCombo" promptText="Select supplier" prefWidth="380">
+                    <tooltip>
+                        <Tooltip text="Select the supplier providing this delivery."/>
+                    </tooltip>
+                </ComboBox>
+            </VBox>
+
+            <VBox spacing="4">
+                <Label text="Total Purchase Cost (RM, Optional)"/>
+                <TextField fx:id="costField" promptText="e.g. 45.00"/>
+            </VBox>
+
+            <VBox spacing="4">
+                <Label text="Delivery Notes / Invoice Reference"/>
+                <TextArea fx:id="notesArea" promptText="Optional notes..." prefRowCount="3"/>
+            </VBox>
+
+            <HBox spacing="10">
+                <Button text="Add Stock" styleClass="primary-button" onAction="#handleAddStock">
+                    <tooltip>
+                        <Tooltip text="Add new stock to inventory and record movement."/>
+                    </tooltip>
+                </Button>
+                <Button text="Clear Form" styleClass="ghost-button" onAction="#handleClear"/>
+            </HBox>
+        </VBox>
+
+        <!-- Right: Recent Stock-In History -->
+        <VBox styleClass="card" spacing="10" GridPane.columnIndex="1">
+            <Label text="Recent Stock-In Deliveries" styleClass="accent-text" style="-fx-font-size: 16px;"/>
+            <TableView fx:id="historyTable" prefHeight="480">
+                <columns>
+                    <TableColumn fx:id="dateCol" text="Date &amp; Time" prefWidth="130"/>
+                    <TableColumn fx:id="productCol" text="Product" prefWidth="130"/>
+                    <TableColumn fx:id="qtyCol" text="Qty" prefWidth="55"/>
+                    <TableColumn fx:id="supplierCol" text="Supplier" prefWidth="120"/>
+                    <TableColumn fx:id="costCol" text="Cost" prefWidth="75"/>
+                    <TableColumn fx:id="staffCol" text="Received By" prefWidth="95"/>
+                    <TableColumn fx:id="notesCol" text="Notes" prefWidth="100"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </GridPane>
+</VBox>
